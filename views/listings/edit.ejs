@@ -1,0 +1,52 @@
+<% layout("/layout/boilerplate.ejs") %>
+     
+    <div class="row justify-content-center">
+    <div class="mb-3 col-md-8"> 
+        <h3>Edit your listing</h3> 
+     <form method="POST" action="/listings/<%= listing.id %>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data"> 
+        <div class="mb-3 col-md-8"> 
+        <label for="title" class="form-label">Enter your title</label>
+        <input type="text" class="form-control" name="listing[title]" value="<%= listing.title %>" required>
+        <div class="valid-feedback">Title looks good!</div>
+        </div>
+        
+        <div> 
+            <label for="description" class="form-label">Enter the description </label>
+        <textarea type="text" name="listing[description]" required class="form-control"><%= listing.description %></textarea>
+         <div class="invalid-feedback">Please enter short description</div>    
+    </div>
+         
+        <div>
+            <p><b>Original Image</b></p> 
+            <img src="<%=listing.image.url%>" alt="" height="200" width="200">
+        </div>
+        <div>
+        <label for="image" class="form-label">Upload New image </label>
+         <input type="file" class="form-control" name="listing[image]" >
+        </div> 
+
+        <div> 
+             <label for="price" class="form-label">Enter price</label>
+         <input type="number" class="form-control" name="listing[price]" value="<%= listing.price %>" required>
+          <div class="invalid-feedback">Please enter valid price</div>
+        </div>  
+
+         <div> 
+        <label for="country" class="form-label">Enter the country</label>
+        <input type="text" class="form-control" name="listing[country]" value="<%= listing.country%>" required>
+        <div class="invalid-feedback">Please enter valid country</div>
+        </div> 
+
+        <div>
+        <label for="location" class="form-label">Enter the location </label>
+        <input type="text" name="listing[location]" value="<%= listing.location %>" required> 
+        <div class="invalid-feedback">Please enter valid location</div>
+        </div> 
+        <br> 
+        <button class="btn btn-dark">Edit</button>
+    </form>  
+    </div> 
+    </div>
+    <script src="/javscript/script.js"></script>
+</body>
+</html>
